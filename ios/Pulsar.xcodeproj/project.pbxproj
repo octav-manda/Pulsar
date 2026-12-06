@@ -1,0 +1,440 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		012692F211B1930CED74942B /* ChestSensor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2DA98FD99F4F96DDC7EE712 /* ChestSensor.swift */; };
+		07161AFC1E9154BE7DAF7E32 /* IrisView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAF095B1418361953159BC0E /* IrisView.swift */; };
+		27598E8837A9FB3EEA74CD50 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3E2E75D2962F942F74BAEA1C /* Assets.xcassets */; };
+		2DE703AA4A3BC44E47CDF9AD /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B23EE181107AB5738B1E815A /* Theme.swift */; };
+		38E123AFD2004BA468068CB5 /* PulseCore in Frameworks */ = {isa = PBXBuildFile; productRef = A687A7F48F368F5C4703BADD /* PulseCore */; };
+		3B9EB3B60885DF74C9EDE4FD /* CaptureEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = D559649106DB98E452DC4B25 /* CaptureEngine.swift */; };
+		3C83BE9A1B66DC643A9F1F23 /* DemoData.swift in Sources */ = {isa = PBXBuildFile; fileRef = A783D0D7B877C73757C5E26E /* DemoData.swift */; };
+		3CA1D1BADFF493E86B8A87E0 /* WearableSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7FE113179CBF82411B20E06 /* WearableSetupView.swift */; };
+		43DCC89D80F72431CA79AE65 /* AnalyzingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A15E2C2347EBF85B4461BD26 /* AnalyzingView.swift */; };
+		44FC679D2BE34AFDF1B21B30 /* ScanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D89C2F69D49DAB11F8568D68 /* ScanView.swift */; };
+		6AA8B26893BAF79D644851E2 /* PulsarApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99F1D57BA85E445E4AAFC65F /* PulsarApp.swift */; };
+		6F628F0D1A767376675B9385 /* WearableManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A853489E41E3651ABE65E53B /* WearableManager.swift */; };
+		74B106930F6D768BA30D355E /* FailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6F7576639A01D1A78B80271 /* FailView.swift */; };
+		7AC966A1936EA65444E17CF7 /* Log.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AB07C255C87F56315FE0E5B /* Log.swift */; };
+		7C64CE75B39ED64DED254E76 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 320D96D4C623FF93BC54A972 /* HomeView.swift */; };
+		8591B7188D92E5DEFDB18A34 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7717D8D5F7EC5D720072B67E /* AppModel.swift */; };
+		A6BC7579E4CC70AC5689F7E5 /* FaceRegionsExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70CA6D57F58575E376D406FC /* FaceRegionsExtractor.swift */; };
+		A7447C48CD321ECB8E15D1C8 /* QRScanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E1B12C858F48A86811C9D81 /* QRScanView.swift */; };
+		C2700BBC96152D3B7FB58328 /* DeviceKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = F455D17B87B1F06E23E8CDBB /* DeviceKey.swift */; };
+		C716C18A27EF236DA4E2FB40 /* SampleStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73774A437F64A8B060A8A305 /* SampleStore.swift */; };
+		E28080F62CFFFC8B4AF7B536 /* ResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D50B0B0C29B4B17CAC7CF33 /* ResultView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		06E9EEAD2CF208AC7D13A306 /* PulseCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = PulseCore; path = PulseCore; sourceTree = SOURCE_ROOT; };
+		2E1B12C858F48A86811C9D81 /* QRScanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRScanView.swift; sourceTree = "<group>"; };
+		320D96D4C623FF93BC54A972 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		3E2E75D2962F942F74BAEA1C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		6AB07C255C87F56315FE0E5B /* Log.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Log.swift; sourceTree = "<group>"; };
+		70CA6D57F58575E376D406FC /* FaceRegionsExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaceRegionsExtractor.swift; sourceTree = "<group>"; };
+		73774A437F64A8B060A8A305 /* SampleStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleStore.swift; sourceTree = "<group>"; };
+		7717D8D5F7EC5D720072B67E /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		7D50B0B0C29B4B17CAC7CF33 /* ResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultView.swift; sourceTree = "<group>"; };
+		99F1D57BA85E445E4AAFC65F /* PulsarApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PulsarApp.swift; sourceTree = "<group>"; };
+		A15E2C2347EBF85B4461BD26 /* AnalyzingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyzingView.swift; sourceTree = "<group>"; };
+		A2DA98FD99F4F96DDC7EE712 /* ChestSensor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChestSensor.swift; sourceTree = "<group>"; };
+		A783D0D7B877C73757C5E26E /* DemoData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoData.swift; sourceTree = "<group>"; };
+		A853489E41E3651ABE65E53B /* WearableManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WearableManager.swift; sourceTree = "<group>"; };
+		AAF095B1418361953159BC0E /* IrisView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IrisView.swift; sourceTree = "<group>"; };
+		AFFFFC0BC59FCA3A67923BBE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		B23EE181107AB5738B1E815A /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		C6F7576639A01D1A78B80271 /* FailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FailView.swift; sourceTree = "<group>"; };
+		C7FE113179CBF82411B20E06 /* WearableSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WearableSetupView.swift; sourceTree = "<group>"; };
+		D559649106DB98E452DC4B25 /* CaptureEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureEngine.swift; sourceTree = "<group>"; };
+		D89C2F69D49DAB11F8568D68 /* ScanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanView.swift; sourceTree = "<group>"; };
+		ECD6C0E73DE378928C940049 /* Pulsar.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Pulsar.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F455D17B87B1F06E23E8CDBB /* DeviceKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceKey.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		FC093A1AFEEBD7E72C30C4BE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				38E123AFD2004BA468068CB5 /* PulseCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		11D290E1A56D69809F8CF2BB /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A15E2C2347EBF85B4461BD26 /* AnalyzingView.swift */,
+				C6F7576639A01D1A78B80271 /* FailView.swift */,
+				320D96D4C623FF93BC54A972 /* HomeView.swift */,
+				AAF095B1418361953159BC0E /* IrisView.swift */,
+				2E1B12C858F48A86811C9D81 /* QRScanView.swift */,
+				7D50B0B0C29B4B17CAC7CF33 /* ResultView.swift */,
+				D89C2F69D49DAB11F8568D68 /* ScanView.swift */,
+				B23EE181107AB5738B1E815A /* Theme.swift */,
+				C7FE113179CBF82411B20E06 /* WearableSetupView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		57913964A3D5CC38924D9471 /* Capture */ = {
+			isa = PBXGroup;
+			children = (
+				D559649106DB98E452DC4B25 /* CaptureEngine.swift */,
+				A2DA98FD99F4F96DDC7EE712 /* ChestSensor.swift */,
+				70CA6D57F58575E376D406FC /* FaceRegionsExtractor.swift */,
+				73774A437F64A8B060A8A305 /* SampleStore.swift */,
+				A853489E41E3651ABE65E53B /* WearableManager.swift */,
+			);
+			path = Capture;
+			sourceTree = "<group>";
+		};
+		62718153F5745FDF4DBB680C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				ECD6C0E73DE378928C940049 /* Pulsar.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		BA91F3DEC34E549D5DD7D034 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				06E9EEAD2CF208AC7D13A306 /* PulseCore */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		C69D256C38F65C6E066F27CC = {
+			isa = PBXGroup;
+			children = (
+				BA91F3DEC34E549D5DD7D034 /* Packages */,
+				E7E2676C29C8C568EEC14A36 /* Pulsar */,
+				62718153F5745FDF4DBB680C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E7E2676C29C8C568EEC14A36 /* Pulsar */ = {
+			isa = PBXGroup;
+			children = (
+				7717D8D5F7EC5D720072B67E /* AppModel.swift */,
+				3E2E75D2962F942F74BAEA1C /* Assets.xcassets */,
+				A783D0D7B877C73757C5E26E /* DemoData.swift */,
+				F455D17B87B1F06E23E8CDBB /* DeviceKey.swift */,
+				AFFFFC0BC59FCA3A67923BBE /* Info.plist */,
+				6AB07C255C87F56315FE0E5B /* Log.swift */,
+				99F1D57BA85E445E4AAFC65F /* PulsarApp.swift */,
+				57913964A3D5CC38924D9471 /* Capture */,
+				11D290E1A56D69809F8CF2BB /* Views */,
+			);
+			path = Pulsar;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3484CFD36053C4827E1B2A64 /* Pulsar */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A05C9EC4203EAD8F3B101A63 /* Build configuration list for PBXNativeTarget "Pulsar" */;
+			buildPhases = (
+				DE6090BCBA6408EBC6F09256 /* Sources */,
+				D017CCBA09D658D56D5E997F /* Resources */,
+				FC093A1AFEEBD7E72C30C4BE /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Pulsar;
+			packageProductDependencies = (
+				A687A7F48F368F5C4703BADD /* PulseCore */,
+			);
+			productName = Pulsar;
+			productReference = ECD6C0E73DE378928C940049 /* Pulsar.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9101E57F07FDF76026D0F3A7 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					3484CFD36053C4827E1B2A64 = {
+						DevelopmentTeam = 83DB5W93C4;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = BBE3F22377397698807AAAC6 /* Build configuration list for PBXProject "Pulsar" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = C69D256C38F65C6E066F27CC;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				2CC098DF68D281F4AF1ED768 /* XCLocalSwiftPackageReference "PulseCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 62718153F5745FDF4DBB680C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3484CFD36053C4827E1B2A64 /* Pulsar */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D017CCBA09D658D56D5E997F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				27598E8837A9FB3EEA74CD50 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		DE6090BCBA6408EBC6F09256 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				43DCC89D80F72431CA79AE65 /* AnalyzingView.swift in Sources */,
+				8591B7188D92E5DEFDB18A34 /* AppModel.swift in Sources */,
+				3B9EB3B60885DF74C9EDE4FD /* CaptureEngine.swift in Sources */,
+				012692F211B1930CED74942B /* ChestSensor.swift in Sources */,
+				3C83BE9A1B66DC643A9F1F23 /* DemoData.swift in Sources */,
+				C2700BBC96152D3B7FB58328 /* DeviceKey.swift in Sources */,
+				A6BC7579E4CC70AC5689F7E5 /* FaceRegionsExtractor.swift in Sources */,
+				74B106930F6D768BA30D355E /* FailView.swift in Sources */,
+				7C64CE75B39ED64DED254E76 /* HomeView.swift in Sources */,
+				07161AFC1E9154BE7DAF7E32 /* IrisView.swift in Sources */,
+				7AC966A1936EA65444E17CF7 /* Log.swift in Sources */,
+				6AA8B26893BAF79D644851E2 /* PulsarApp.swift in Sources */,
+				A7447C48CD321ECB8E15D1C8 /* QRScanView.swift in Sources */,
+				E28080F62CFFFC8B4AF7B536 /* ResultView.swift in Sources */,
+				C716C18A27EF236DA4E2FB40 /* SampleStore.swift in Sources */,
+				44FC679D2BE34AFDF1B21B30 /* ScanView.swift in Sources */,
+				2DE703AA4A3BC44E47CDF9AD /* Theme.swift in Sources */,
+				6F628F0D1A767376675B9385 /* WearableManager.swift in Sources */,
+				3CA1D1BADFF493E86B8A87E0 /* WearableSetupView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1EC13E46F989DF96A1D4B8CB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Pulsar/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 6.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ro.upb.pulsar.ios;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		ABB0DB561563538526823772 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 83DB5W93C4;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		C854FA4B93EEE48C47C136A5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 83DB5W93C4;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		D6C90D4903F4AAA1F9B1DCA6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Pulsar/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 6.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ro.upb.pulsar.ios;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A05C9EC4203EAD8F3B101A63 /* Build configuration list for PBXNativeTarget "Pulsar" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D6C90D4903F4AAA1F9B1DCA6 /* Debug */,
+				1EC13E46F989DF96A1D4B8CB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BBE3F22377397698807AAAC6 /* Build configuration list for PBXProject "Pulsar" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ABB0DB561563538526823772 /* Debug */,
+				C854FA4B93EEE48C47C136A5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		2CC098DF68D281F4AF1ED768 /* XCLocalSwiftPackageReference "PulseCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = PulseCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A687A7F48F368F5C4703BADD /* PulseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PulseCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 9101E57F07FDF76026D0F3A7 /* Project object */;
+}
