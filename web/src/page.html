@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora Bank · Verify with Pulsar</title>
+<style>
+  :root {
+    --bg: #07080b; --card: #14161c; --card2: #1d2029; --line: #262a35;
+    --text: #f4f5f7; --muted: #8e93a0; --good: #30d158; --bad: #ff453a;
+    --heartA: #ff375f; --heartB: #ff9f0a; --face: #64d2ff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: radial-gradient(1200px 600px at 80% -10%, #1a1230 0%, transparent 60%), var(--bg);
+    color: var(--text); font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 22px 40px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -0.2px; }
+  .brand .logo { width: 28px; height: 28px; border-radius: 8px; background: conic-gradient(from 200deg, #7b5cff, #64d2ff, #7b5cff); }
+  .brand small { color: var(--muted); font-weight: 500; margin-left: 4px; }
+  .year { color: var(--muted); font-size: 13px; }
+  .view { display: none; }
+  .view.on { display: block; animation: fade .35s ease; }
+  /* login */
+  .login { max-width: 980px; margin: 0 auto; padding: 12px 40px 48px; text-align: center; }
+  .login h1 { font-size: 46px; }
+  .login .lead { margin: 0 auto 30px; }
+  .signin { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 28px; text-align: left; align-items: stretch; }
+  @media (max-width: 860px) { .signin { grid-template-columns: 1fr; } }
+  .camcol { display: flex; flex-direction: column; gap: 14px; }
+  .camcol .cam { flex: 1; min-height: 260px; aspect-ratio: auto; }
+  .attackbar { margin-top: 22px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  /* bank */
+  .bank { max-width: 1100px; margin: 0 auto; padding: 8px 40px 48px; }
+  .bankhead { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 26px; flex-wrap: wrap; }
+  .bankgrid { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 24px; }
+  @media (max-width: 940px) { .bankgrid { grid-template-columns: 1fr; } }
+  .balance { font-size: 44px; font-weight: 700; letter-spacing: -1px; font-variant-numeric: tabular-nums; margin: 6px 0 2px; }
+  .balance small { font-size: 18px; color: var(--muted); font-weight: 500; }
+  .card h3 { margin: 0 0 4px; font-size: 19px; }
+  .card .muted { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+  .proofgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .stack { display: grid; gap: 24px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 28px; position: relative; overflow: hidden; }
+  h1 { font-size: 40px; line-height: 1.08; letter-spacing: -1px; margin: 4px 0 10px; font-weight: 300; }
+  h1 b { font-weight: 700; }
+  .lead { color: var(--muted); font-size: 16px; max-width: 560px; margin: 0 0 24px; }
+  .form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .6px; }
+  .form .f { background: var(--card2); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; color: var(--text); }
+  .form .wide { grid-column: span 2; }
+  .form button { grid-column: span 2; margin-top: 6px; }
+  .btn { appearance: none; border: 0; border-radius: 14px; padding: 14px 18px; font: inherit; font-weight: 600; cursor: pointer; color: #000; background: var(--text); }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .btn:disabled { opacity: .4; cursor: default; }
+
+  .pulsar-title { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+  .heart { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, var(--heartA), var(--heartB)); display: grid; place-items: center; font-size: 14px; animation: beat 1.1s infinite; }
+  @keyframes beat { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.18); } 24% { transform: scale(1); } 36% { transform: scale(1.1); } 48% { transform: scale(1); } }
+  .sub { color: var(--muted); font-size: 14px; margin: 4px 0 16px; }
+  .qrwrap { background: #fff; border-radius: 18px; padding: 16px; width: 248px; height: 248px; margin: 0 auto; display: grid; place-items: center; position: relative; }
+  .qrwrap svg, .qrwrap img { width: 216px; height: 216px; display: block; }
+  .qrwrap.expired::after { content: "Code expired"; position: absolute; inset: 0; border-radius: 18px; background: rgba(0,0,0,.75); color: #fff; display: grid; place-items: center; font-weight: 600; }
+  .meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 12.5px; margin-top: 12px; font-variant-numeric: tabular-nums; }
+  ol.steps { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  ol.steps li { display: flex; gap: 12px; align-items: flex-start; color: var(--muted); font-size: 14px; }
+  ol.steps li b { color: var(--text); font-weight: 600; }
+  ol.steps .n { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--card2); color: var(--text); font-size: 12px; font-weight: 700; }
+  .cam { position: relative; border-radius: 18px; overflow: hidden; background: #000; aspect-ratio: 16/10; border: 1px solid var(--line); }
+  .cam video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: block; }
+  .cam .frame { position: absolute; inset: 14% 28%; border: 2px solid rgba(255,255,255,.55); border-radius: 16px; }
+  .cam .status { position: absolute; left: 12px; right: 12px; bottom: 10px; display: flex; align-items: center; gap: 8px; font-size: 13px; background: rgba(0,0,0,.55); backdrop-filter: blur(8px); padding: 8px 12px; border-radius: 12px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--heartB); box-shadow: 0 0 0 0 rgba(255,159,10,.6); animation: ping 1.6s infinite; flex: none; }
+  @keyframes ping { 70% { box-shadow: 0 0 0 8px rgba(255,159,10,0); } 100% { box-shadow: 0 0 0 0 rgba(255,159,10,0); } }
+  .cam .off { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; color: var(--muted); }
+  .attacks { display: flex; flex-wrap: wrap; gap: 8px; }
+  .attacks button { font-size: 12.5px; padding: 8px 11px; border-radius: 10px; }
+  .tiny { color: var(--muted); font-size: 12px; }
+
+  /* verdict overlay */
+  .phonecam { position: fixed; inset: 0; background: #000; z-index: 20; display: none; }
+  .phonecam.show { display: block; }
+  .phonecam video { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .phonecam .hint { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); background: rgba(0,0,0,.6); color: #fff; padding: 10px 18px; border-radius: 12px; font-size: 14px; }
+  .showphone { margin-top: 14px; }
+  .verdict { position: fixed; inset: 0; background: rgba(4,5,8,.82); backdrop-filter: blur(14px); display: none; align-items: center; justify-content: center; z-index: 10; padding: 24px; }
+  .verdict.show { display: flex; animation: fade .25s ease; }
+  @keyframes fade { from { opacity: 0; } }
+  .vcard { width: min(720px, 100%); background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 32px; }
+  .vhead { display: flex; align-items: center; gap: 18px; }
+  .vbadge { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-size: 30px; font-weight: 700; flex: none; }
+  .ok .vbadge { background: rgba(48,209,88,.16); color: var(--good); }
+  .bad .vbadge { background: rgba(255,69,58,.16); color: var(--bad); }
+  .vhead h2 { margin: 0; font-size: 32px; letter-spacing: -.6px; }
+  .vhead p { margin: 4px 0 0; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 24px 0 8px; }
+  .m { background: var(--card2); border-radius: 16px; padding: 14px; }
+  .m .l { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .6px; }
+  .m .v { font-size: 24px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .m .v small { font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 2px; }
+  .checks { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px; }
+  .checks li { display: flex; gap: 10px; align-items: baseline; font-size: 14.5px; }
+  .checks .c { flex: none; width: 18px; text-align: center; font-weight: 700; }
+  .checks .pass .c { color: var(--good); }
+  .checks .fail .c { color: var(--bad); }
+  .checks .d { color: var(--muted); font-size: 13px; }
+  .vfoot { display: flex; gap: 10px; justify-content: flex-end; margin-top: 24px; flex-wrap: wrap; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
+  .pill.good { background: rgba(48,209,88,.16); color: var(--good); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo"></div>Aurora Bank <small>· fictional demo</small></div>
+  <div class="year" id="headRight">Bucharest · 2080</div>
+</header>
+
+<!-- Screen 1: sign in with Pulsar -->
+<section class="view on" id="loginView">
+  <div class="login">
+    <h1>Sign in to Aurora Bank.<br><b>Humans only.</b></h1>
+    <p class="lead">In 2080 machines write, talk and look exactly like us, and CAPTCHAs stopped working years ago. What they still can't fake is a living heart, beating in two places of one body at once.</p>
+    <div class="signin">
+      <div class="card">
+        <div class="pulsar-title"><div class="heart">♥</div>Verify with Pulsar</div>
+        <p class="sub">No passwords, no puzzles. Your pulse is the key.</p>
+        <div class="qrwrap" id="qr"></div>
+        <div class="meta"><span id="nonceLabel">Session —</span><span id="countdown">3:00</span></div>
+      </div>
+      <div class="camcol">
+        <div class="card" style="padding:20px 22px">
+          <ol class="steps" style="margin:0">
+            <li><span class="n">1</span><span><b>Scan the code</b> with the Pulsar app.</span></li>
+            <li><span class="n">2</span><span><b>Measure your heartbeat</b> on the phone (about 30 s).</span></li>
+            <li><span class="n">3</span><span><b>Show the phone's answer</b> to this camera.</span></li>
+          </ol>
+        </div>
+        <div class="cam" id="cam">
+          <video id="video" playsinline muted></video>
+          <div class="frame"></div>
+          <div class="status"><span class="dot"></span><span id="camStatus">Starting camera…</span></div>
+          <div class="off" id="camOff" hidden></div>
+        </div>
+      </div>
+    </div>
+    <div class="attackbar">
+      <div class="tiny">Try to get in like a bot would:</div>
+      <div class="attacks">
+        <button class="btn ghost" id="atkForge">Bot signs its own proof</button>
+        <button class="btn ghost" id="atkTamper">Edit a real proof</button>
+        <button class="btn ghost" id="atkReplay">Replay an old proof</button>
+      </div>
+      <button class="btn ghost showphone" id="showPhoneBtn">📱 Show my phone on the big screen (V)</button>
+    </div>
+  </div>
+</section>
+
+<!-- Screen 2: the bank, after a verified heartbeat -->
+<section class="view" id="bankView">
+  <div class="bank">
+    <div class="bankhead">
+      <div>
+        <div class="pill good" style="margin-bottom:12px">✓ Verified human</div>
+        <h1 style="margin:0">Welcome, <b>human.</b></h1>
+        <p class="lead" style="margin:8px 0 0">Your heartbeat opened the door. No password, and no image of your face ever left your phone.</p>
+      </div>
+      <button class="btn ghost" id="signOutBtn">Sign out</button>
+    </div>
+    <div class="bankgrid">
+      <div class="stack">
+        <div class="card">
+          <div class="tiny">EVERYDAY ACCOUNT · RON</div>
+          <div class="balance">0,00 <small>RON</small></div>
+          <div class="tiny">New account · IBAN appears once it's open</div>
+        </div>
+        <div class="card">
+          <h3>Open your account</h3>
+          <p class="muted">Only people can open accounts here. You just proved you are one.</p>
+          <div class="form">
+            <div><label>First name</label><div class="f">Ana</div></div>
+            <div><label>Last name</label><div class="f">Popescu</div></div>
+            <div class="wide"><label>Email</label><div class="f">ana@example.com</div></div>
+            <div><label>Account</label><div class="f">Everyday · RON</div></div>
+            <div><label>Card</label><div class="f">Virtual</div></div>
+            <button class="btn" id="openBtn">Open account</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Your proof of humanity</h3>
+        <p class="muted" id="proofSub">Signed on your iPhone, checked by this page.</p>
+        <div class="proofgrid" id="bankGrid"></div>
+        <ul class="checks" id="bankChecks" style="margin:0"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="verdict" id="verdict">
+  <div class="vcard" id="vcard">
+    <div class="vhead">
+      <div class="vbadge" id="vbadge">✓</div>
+      <div><h2 id="vtitle">Welcome, human.</h2><p id="vsub"></p></div>
+    </div>
+    <div class="grid" id="vgrid"></div>
+    <ul class="checks" id="vchecks"></ul>
+    <div class="vfoot">
+      <button class="btn ghost" id="trustBtn" hidden>Trust this iPhone</button>
+      <button class="btn ghost" id="againBtn">New code</button>
+      <button class="btn" id="closeBtn">Continue</button>
+    </div>
+  </div>
+</div>
+
+<div class="phonecam" id="phonecam"><video id="phoneVideo" playsinline muted></video><div class="hint">Hold the phone up to the camera · V or click to close</div></div>
+<script>/*__QRGEN__*/</script>
+<script>/*__JSQR__*/</script>
+<script>
+"use strict";
+const SITE = "Aurora Bank";
+const TTL = 180;            // seconds a code stays valid
+const MAX_SKEW = 300;       // tolerated phone/computer clock difference, seconds
+// Phones this site trusts (P-256 public keys, base64url, X9.63). Filled in at build time.
+const TRUSTED = /*__TRUSTED__*/[];
+
+const $ = (id) => document.getElementById(id);
+const sessions = new Map();   // nonce -> { issued, used }
+let current = null;
+let lastGoodProof = null;
+let busy = false;
+let lastText = "", lastTextAt = 0;
+
+// ---------- helpers ----------
+const b64url = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const unb64url = (s) => { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; const bin = atob(s); return Uint8Array.from(bin, (c) => c.charCodeAt(0)); };
+const now = () => Math.floor(Date.now() / 1000);
+async function fingerprint(pk) {
+  const h = new Uint8Array(await crypto.subtle.digest("SHA-256", pk));
+  return Array.from(h.slice(0, 4), (b) => b.toString(16).padStart(2, "0").toUpperCase()).join(" ");
+}
+function trustedKeys() {
+  let extra = [];
+  try { extra = JSON.parse(localStorage.getItem("pulsar.trusted") || "[]"); } catch (_) {}
+  return new Set([...TRUSTED, ...extra]);
+}
+function trustKey(k) {
+  let extra = [];
+  try { extra = JSON.parse(localStorage.getItem("pulsar.trusted") || "[]"); } catch (_) {}
+  if (!extra.includes(k)) extra.push(k);
+  localStorage.setItem("pulsar.trusted", JSON.stringify(extra));
+}
+
+// ---------- session code ----------
+function newSession() {
+  const nonce = b64url(crypto.getRandomValues(new Uint8Array(12)));
+  sessions.set(nonce, { issued: now(), used: false });
+  current = nonce;
+  const url = `pulsar://v?n=${nonce}&s=${encodeURIComponent(SITE)}`;
+  const qr = qrcode(0, "M");
+  qr.addData(url);
+  qr.make();
+  $("qr").innerHTML = qr.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
+  $("qr").classList.remove("expired");
+  $("nonceLabel").textContent = "Session " + nonce.slice(0, 6);
+  console.log("[pulsar] new session", url);
+}
+setInterval(() => {
+  if (!current) return;
+  const left = sessions.get(current).issued + TTL - now();
+  if (left <= 0) { newSession(); return; }
+  $("countdown").textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+}, 250);
+
+// ---------- verification ----------
+async function verify(text) {
+  const checks = [];
+  const add = (pass, name, detail) => checks.push({ pass, name, detail });
+  const parts = text.trim().split(".");
+  if (parts.length !== 4 || parts[0] !== "PULSAR1") {
+    add(false, "Pulsar proof format", "this is not a Pulsar answer");
+    return { ok: false, checks, claims: null };
+  }
+  let body, sig, pk, claims = null;
+  try { body = unb64url(parts[1]); sig = unb64url(parts[2]); pk = unb64url(parts[3]); claims = JSON.parse(new TextDecoder().decode(body)); }
+  catch (_) { add(false, "Pulsar proof format", "damaged code"); return { ok: false, checks, claims: null }; }
+  if (!claims || typeof claims.n !== "string") { add(false, "Pulsar proof format", "damaged code"); return { ok: false, checks, claims: null }; }
+
+  let sigOK = false;
+  try {
+    const key = await crypto.subtle.importKey("raw", pk, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
+    sigOK = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, key, sig, body);
+  } catch (_) {}
+  add(sigOK, "Signature is genuine", sigOK ? "ECDSA P-256, checked in this browser" : "the answer was altered or forged");
+
+  const fp = await fingerprint(pk);
+  const trusted = trustedKeys().has(parts[3]);
+  add(trusted, "Signed by a trusted iPhone",
+      (trusted ? "key " : "unknown key ") + fp + (claims.k === "se" ? " · lives in the Secure Enclave, can't be copied" : claims.k === "sw" ? " · software key" : ""));
+
+  const s = sessions.get(claims.n);
+  const forThis = !!s;
+  add(forThis, "Made for this page's code", forThis ? "session " + claims.n.slice(0, 6) : "code from another page or session");
+  const fresh = !!s && !s.used && now() - s.issued <= TTL;
+  add(fresh, "Fresh, used once", !s ? "—" : s.used ? "already used: replay blocked" : fresh ? "within " + TTL / 60 + " minutes" : "code expired");
+  const clock = Math.abs(now() - (claims.t || 0)) <= MAX_SKEW;
+  add(clock, "Issued just now", clock ? "phone and computer clocks agree" : "timestamp too old");
+  add(claims.h === true, "Heartbeat verdict: human", claims.h === true ? `${claims.c}% match · ${claims.ch} random challenges` : "the phone said not human");
+
+  const ok = checks.every((c) => c.pass);
+  return { ok, checks, claims, fp, pk: parts[3], onlyUntrusted: !trusted && checks.filter((c) => !c.pass).length === 1 };
+}
+
+let lastVerdictOK = false;
+function showView(which) {
+  $("loginView").classList.toggle("on", which === "login");
+  $("bankView").classList.toggle("on", which === "bank");
+  $("headRight").textContent = which === "bank" ? "Signed in · verified by heartbeat" : "Bucharest · 2080";
+  window.scrollTo(0, 0);
+}
+function fillBank(res) {
+  const c = res.claims;
+  const sensor = { finger: "Face + fingertip", chest: "Face + chest", wearable: "Face + wearable" }[c.m] || c.m;
+  $("bankGrid").innerHTML = [
+    ["Heart rate", c.hr, "bpm"], ["Face depth", c.d ?? "—", c.d != null ? "mm" : ""],
+    ["Challenges", c.ch, ""], ["Match", c.c, "%"],
+  ].map(([l, v, u]) => `<div class="m"><div class="l">${l}</div><div class="v">${v}<small>${u}</small></div></div>`).join("");
+  $("bankChecks").innerHTML = res.checks.map((x) =>
+    `<li class="pass"><span class="c">✓</span><span>${x.name}<span class="d"> · ${x.detail}</span></span></li>`).join("")
+    + `<li class="pass"><span class="c">♥</span><span>One heartbeat, two places<span class="d"> · ${sensor}</span></span></li>`;
+  $("proofSub").textContent = "Signed on your iPhone (key " + res.fp + "), checked by this page at " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + ".";
+}
+
+function showVerdict(res, source) {
+  const v = $("verdict"), card = $("vcard");
+  card.className = "vcard " + (res.ok ? "ok" : "bad");
+  $("vbadge").textContent = res.ok ? "✓" : "✕";
+  $("vtitle").textContent = res.ok ? "Welcome, human." : "Not verified.";
+  const firstFail = res.checks.find((c) => !c.pass);
+  $("vsub").textContent = res.ok ? "Your heartbeat opened the door." : (source ? source + ": " : "") + (firstFail ? firstFail.detail : "");
+  const c = res.claims;
+  const mode = c && { finger: "Face + finger", chest: "Face + chest", wearable: "Face + wearable" }[c.m];
+  $("vgrid").innerHTML = c && res.ok ? [
+    ["Heart rate", c.hr, "bpm"],
+    ["Face depth", c.d ?? "—", c.d != null ? "mm" : ""],
+    ["Challenges", c.ch, ""],
+    ["Match", c.c, "%"],
+  ].map(([l, val, u]) => `<div class="m"><div class="l">${l}</div><div class="v">${val}<small>${u}</small></div></div>`).join("") : "";
+  $("vchecks").innerHTML = res.checks.map((x) =>
+    `<li class="${x.pass ? "pass" : "fail"}"><span class="c">${x.pass ? "✓" : "✕"}</span><span>${x.name}<span class="d"> · ${x.detail}</span></span></li>`).join("")
+    + (c && res.ok && mode ? `<li class="pass"><span class="c">♥</span><span>Same heartbeat on the face and the ${c.m === "finger" ? "fingertip" : c.m}<span class="d"> · ${mode}, measured on the phone</span></span></li>` : "");
+  $("trustBtn").hidden = !res.onlyUntrusted;
+  $("trustBtn").onclick = async () => { trustKey(res.pk); $("verdict").classList.remove("show"); newSession(); setStatus("iPhone trusted. Scan the new code."); };
+  $("closeBtn").textContent = res.ok ? "Continue to your bank" : "Close";
+  $("againBtn").hidden = res.ok;
+  lastVerdictOK = res.ok;
+  togglePhoneCam(false);
+  v.classList.add("show");
+}
+
+async function handleProof(text, source) {
+  if (busy) return;
+  busy = true;
+  try {
+    const res = await verify(text);
+    console.log("[pulsar] verify", source || "camera", res.ok, res.checks.map((c) => (c.pass ? "✓ " : "✕ ") + c.name).join(" | "));
+    if (res.ok) {
+      sessions.get(res.claims.n).used = true;
+      lastGoodProof = text;
+      fillBank(res);
+    }
+    showVerdict(res, source);
+  } finally { busy = false; }
+}
+window.pulsarVerify = (text) => handleProof(text, "Manual");   // for testing from the console
+window.pulsarSession = () => current;
+
+// ---------- camera ----------
+const video = $("video");
+const canvas = document.createElement("canvas");
+const ctx = canvas.getContext("2d", { willReadFrequently: true });
+let detector = null;
+function setStatus(t) { $("camStatus").textContent = t; }
+
+async function startCamera() {
+  try {
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error("no camera API");
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: "user" }, audio: false });
+    video.srcObject = stream;
+    await video.play();
+    if ("BarcodeDetector" in window) {
+      try { if ((await BarcodeDetector.getSupportedFormats()).includes("qr_code")) detector = new BarcodeDetector({ formats: ["qr_code"] }); } catch (_) {}
+    }
+    setStatus("Waiting for your phone's answer…");
+    requestAnimationFrame(scanLoop);
+  } catch (e) {
+    $("camOff").hidden = false;
+    $("camOff").innerHTML = "Camera unavailable.<br>Allow camera access for this page (icon in the address bar), then reload.";
+    setStatus("Camera off");
+    console.warn("[pulsar] camera", e);
+  }
+}
+
+let lastScan = 0;
+async function scanLoop(t) {
+  requestAnimationFrame(scanLoop);
+  if (t - lastScan < 120 || video.readyState < 2 || busy || $("verdict").classList.contains("show") || !$("loginView").classList.contains("on")) return;
+  lastScan = t;
+  let text = null;
+  try {
+    if (detector) {
+      const codes = await detector.detect(video);
+      text = codes[0]?.rawValue || null;
+    } else {
+      const w = video.videoWidth, h = video.videoHeight;
+      const scale = Math.min(1, 960 / w);
+      canvas.width = Math.round(w * scale); canvas.height = Math.round(h * scale);
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      text = jsQR(img.data, img.width, img.height, { inversionAttempts: "dontInvert" })?.data || null;
+    }
+  } catch (_) {}
+  if (!text) return;
+  if (text === lastText && performance.now() - lastTextAt < 4000) return;
+  lastText = text; lastTextAt = performance.now();
+  if (text.startsWith("pulsar://")) { setStatus("That's this page's code. Scan it with the phone instead."); return; }
+  setStatus("Answer found. Checking…");
+  await handleProof(text, null);
+  setStatus("Waiting for your phone's answer…");
+}
+
+// ---------- attack demos ----------
+async function forgedProof() {
+  // A bot with its own key: the signature is valid, but the key is not a phone this site trusts.
+  const kp = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+  const claims = { c: 99, ch: "5/5", d: 38, h: true, hr: 72, k: "se", m: "finger", n: current, s: SITE, t: now(), v: 1 };
+  const body = new TextEncoder().encode(JSON.stringify(claims));
+  const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, kp.privateKey, body);
+  const pk = await crypto.subtle.exportKey("raw", kp.publicKey);
+  return ["PULSAR1", b64url(body), b64url(sig), b64url(pk)].join(".");
+}
+$("atkForge").onclick = async () => handleProof(await forgedProof(), "Bot's own key");
+$("atkTamper").onclick = async () => {
+  // Take a real proof (or a real-looking one) and change the verdict / session in the payload.
+  const base = lastGoodProof || (await forgedProof());
+  const p = base.split(".");
+  const claims = JSON.parse(new TextDecoder().decode(unb64url(p[1])));
+  claims.n = current; claims.t = now(); claims.c = 99;
+  p[1] = b64url(new TextEncoder().encode(JSON.stringify(claims)));
+  if (!lastGoodProof) p[3] = TRUSTED[0] || p[3];
+  handleProof(p.join("."), "Edited proof");
+};
+$("atkReplay").onclick = async () => {
+  if (!lastGoodProof) { setStatus("Verify once with the phone first, then try to replay that answer."); return; }
+  handleProof(lastGoodProof, "Replayed proof");
+};
+
+// ---------- buttons ----------
+$("closeBtn").onclick = () => { $("verdict").classList.remove("show"); if (lastVerdictOK) showView("bank"); };
+$("signOutBtn").onclick = () => { showView("login"); newSession(); setStatus("Waiting for your phone's answer…"); };
+$("againBtn").onclick = () => { $("verdict").classList.remove("show"); newSession(); };
+$("openBtn").onclick = () => { $("openBtn").textContent = "Account opened ✓"; $("openBtn").disabled = true; };
+// "Show my phone": the laptop camera full screen and NOT mirrored, so the jury can read the phone held up to it.
+function togglePhoneCam(on) {
+  const pc = $("phonecam");
+  on = on ?? !pc.classList.contains("show");
+  if (on && video.srcObject) { $("phoneVideo").srcObject = video.srcObject; $("phoneVideo").play().catch(() => {}); }
+  pc.classList.toggle("show", on);
+}
+$("showPhoneBtn").onclick = () => togglePhoneCam(true);
+$("phonecam").onclick = () => togglePhoneCam(false);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") { $("verdict").classList.remove("show"); togglePhoneCam(false); }
+  else if (e.key.toLowerCase() === "v" && !e.metaKey && !e.ctrlKey) togglePhoneCam();
+});
+
+newSession();
+startCamera();
+</script>
+</body>
+</html>
