@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+DerivedData/
+build/
+*.xcuserstate
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved
+
+# Recorded scan sessions (biometric data, keep local)
+sessions/
+
+# Compiled tools
+tools/fake-hr-strap/fake-hr-strap
